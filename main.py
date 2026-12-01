@@ -39,6 +39,8 @@ def main():
         fail(f"entry is {len(ENTRY)} chars, outside the 1-159 gate")
     if not ENTRY.strip():
         fail("entry is only whitespace")
+    if ENTRY != ENTRY.strip():
+        fail("entry has leading or trailing whitespace")
     if "\n" in ENTRY or "\r" in ENTRY:
         fail("entry must be a single line")
 
